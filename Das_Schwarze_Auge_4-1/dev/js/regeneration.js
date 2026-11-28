@@ -1854,7 +1854,6 @@ on('clicked:reg_sleep-action', async (info) => {
 		{
 			// Calculations
 			AUNew = DSAround(sleepDisorderAULimit * AUMax);
-			AUChanged = 1;
 		} else if (
 			(
 				(resultsOnly["aurequired"] === 1)
@@ -1866,8 +1865,10 @@ on('clicked:reg_sleep-action', async (info) => {
 		)
 		{
 			AUNew = AU;
-			AUChanged = 1;
 		}
+
+		AUChanged = (AUNew !== AU ? 1 : 0);
+
 		/// Finish
 		if (AUChanged === 1)
 		{
